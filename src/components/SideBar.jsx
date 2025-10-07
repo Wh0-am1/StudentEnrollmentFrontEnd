@@ -9,12 +9,25 @@ import InboxIcon from "@mui/icons-material/MoveToInbox";
 import MailIcon from "@mui/icons-material/Mail";
 import { Button, Divider, Drawer, useMediaQuery } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { useNavigate } from "react-router";
 export default function SideBar() {
-  const NavList = ["Inbox", "Starred", "Send email", "Drafts"];
+  const NavList = [
+    {
+      text: "Inbox",
+    },
+    { text: "Starred" },
+    {
+      text: "Profile",
+      icon: <AccountCircleIcon />,
+      path: "/profile",
+    },
+    { text: "Drafts" },
+  ];
 
   const [open, setOpen] = React.useState(false);
   const isSmall = useMediaQuery((theme) => theme.breakpoints.down("sm"));
+  const navigate = useNavigate();
 
   const toggleDrawer = (newOpen) => () => {
     setOpen(newOpen);
@@ -25,13 +38,15 @@ export default function SideBar() {
       sx={{ display: "flex", gap: 3 }}
       onClick={isSmall ? toggleDrawer(false) : undefined}
     >
-      <List>
-        {NavList.map((text, index) => (
+      <List
+        sx={{
+          px: 2,
+        }}
+      >
+        {NavList.map(({ text, icon, path }) => (
           <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-              </ListItemIcon>
+            <ListItemButton onClick={() => navigate(path ?? "/dashboard")}>
+              <ListItemIcon>{icon ?? <InboxIcon />}</ListItemIcon>
               <ListItemText primary={text} />
             </ListItemButton>
           </ListItem>
