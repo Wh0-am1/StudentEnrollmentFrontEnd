@@ -3,7 +3,7 @@ import React from "react";
 import { Navigate, Outlet } from "react-router";
 import SideBar from "./SideBar";
 
-export default function AuthProtector({ children }) {
+export default function AuthProtector() {
   //set if the localstorage have token to the redux
   if (localStorage.getItem("userCredential"))
     return (

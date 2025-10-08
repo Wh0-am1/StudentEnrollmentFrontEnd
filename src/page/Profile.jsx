@@ -9,20 +9,34 @@ import {
   Grid,
 } from "@mui/material";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { getUserThunk } from "../redux/features/authSlice";
+import { enqueueSnackbar } from "notistack";
+import { useDispatch } from "react-redux";
+import { useState } from "react";
+import EditProfile from "./EditProfile";
 
 export default function Profile() {
-  const navigate = useNavigate();
-  const user = {
-    name: "John Doe",
-    email: "johndoe@example.com",
-    phone: "9876543210",
-    gender: "Male",
-    bloodGroup: "O+",
-    dob: "1998-07-15",
-    avatar: "https://i.pravatar.cc/150?img=3",
-  };
+  const dispatch = useDispatch();
+  const [editProfile, setEditProfile] = useState(false);
 
-  return (
+  useEffect(() => {
+    dispatch(getUserThunk())
+      .unwrap()
+      .catch((e) => {
+        if (e.data.message.startsWith("token")) {
+          enqueueSnackbar(e.data.message);
+          localStorage.removeItem("userCredential");
+          navigate("/");
+        }
+      });
+  }, []);
+
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.auth);
+
+  return !editProfile ? (
     <Box
       sx={{
         display: "flex",
@@ -40,23 +54,22 @@ export default function Profile() {
           width: "100%",
         }}
       >
-        <Typography color="error" fontWeight={600}>
-          Incompleted
-        </Typography>
+        {!user.complete && (
+          <Typography color="error" fontWeight={600}>
+            Incompleted
+          </Typography>
+        )}{" "}
         <Box sx={{ textAlign: "center", mb: 3 }}>
           <Avatar
             src={user.avatar}
-            alt={user.name}
             sx={{ width: 100, height: 100, mx: "auto", mb: 2 }}
           />
-          <Typography variant="h6">{user.name}</Typography>
+          <Typography variant="h6">{user.userName}</Typography>
           <Typography variant="body2" color="text.secondary">
             {user.email}
           </Typography>
         </Box>
-
         <Divider sx={{ mb: 3 }} />
-
         <Grid
           container
           spacing={2}
@@ -68,7 +81,7 @@ export default function Profile() {
             <Typography variant="subtitle2" color="text.secondary">
               Phone
             </Typography>
-            <Typography>{user.phone}</Typography>
+            <Typography>{user.ph}</Typography>
           </Grid>
           <Grid item xs={6}>
             <Typography variant="subtitle2" color="text.secondary">
@@ -81,7 +94,7 @@ export default function Profile() {
             <Typography variant="subtitle2" color="text.secondary">
               Blood Group
             </Typography>
-            <Typography>{user.bloodGroup}</Typography>
+            <Typography>{user.bloodGp}</Typography>
           </Grid>
           <Grid item xs={6}>
             <Typography variant="subtitle2" color="text.secondary">
@@ -90,20 +103,20 @@ export default function Profile() {
             <Typography>{user.dob}</Typography>
           </Grid>
         </Grid>
-
         <Divider sx={{ my: 3 }} />
-
         <Button
           variant="contained"
           color="primary"
           fullWidth
           onClick={() => {
-            navigate("editProfile");
+            setEditProfile(true);
           }}
         >
           Edit Profile
         </Button>
       </Paper>
     </Box>
+  ) : (
+    <EditProfile setEditProfile={setEditProfile} />
   );
 }

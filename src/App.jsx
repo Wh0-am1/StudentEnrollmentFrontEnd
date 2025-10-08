@@ -16,7 +16,6 @@ function App() {
           <Route path="/dashboard" element={<Dashbaord />} />
           <Route path="/profile">
             <Route index element={<Profile />} />
-            <Route path="editProfile" element={<EditProfile />} />
           </Route>
         </Route>
       </Routes>

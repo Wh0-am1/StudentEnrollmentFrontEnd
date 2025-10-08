@@ -11,7 +11,7 @@ export const bloodGroupThunk = createAsyncThunk(
       );
       return response.data;
     } catch (e) {
-      console.log(e);
+      // console.log(e);
       return ThunkAPI.rejectWithValue();
     }
   },
