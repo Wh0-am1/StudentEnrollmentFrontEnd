@@ -18,15 +18,21 @@ import { bloodGroupThunk } from "../redux/features/bloodGroupsSlice";
 import { useSelector } from "react-redux";
 import { updateUserThunk } from "../redux/features/authSlice";
 import * as yup from "yup";
-import { useNavigate } from "react-router";
 import { enqueueSnackbar } from "notistack";
+import { useState } from "react";
+import { fileUpload } from "../redux/uploadFilie";
 
-export default function EditProfile({ setEditProfile }) {
+export default function EditProfile({ setEditProfile, user }) {
   const dispatch = useDispatch();
   const { loading, bloodGroups } = useSelector((state) => state.bloodGroups);
-  const navigate = useNavigate();
+  const [dp, setDp] = useState(null);
+  const [img, setImge] = useState("");
 
-  const user = useSelector((state) => state.auth);
+  const ChagneProfile = (e) => {
+    const files = e.target.files;
+    setImge(URL.createObjectURL(files[0]));
+    setDp(files);
+  };
 
   const validationSchema = yup.object({
     name: yup
@@ -53,12 +59,14 @@ export default function EditProfile({ setEditProfile }) {
   ];
 
   const handleSubmit = (user) => {
+    fileUpload(dp);
     dispatch(updateUserThunk(user))
       .unwrap()
       .then((e) => {
         enqueueSnackbar("updation successfully", {
           variant: "success",
         });
+        setImge("");
         setEditProfile(false);
       });
   };
@@ -84,10 +92,25 @@ export default function EditProfile({ setEditProfile }) {
           }}
         >
           <Box sx={{ textAlign: "center", mb: 3 }}>
-            <Avatar
-              src={"https://i.pravatar.cc/150?img=3"}
-              sx={{ width: 100, height: 100, mx: "auto", mb: 2 }}
+            <input
+              type="file"
+              accept=".jpg,.jpeg,.png"
+              id="profile-upload"
+              style={{
+                display: "none",
+              }}
+              onChange={ChagneProfile}
             />
+            <label htmlFor="profile-upload">
+              <Avatar
+                src={
+                  img
+                    ? img
+                    : `http://localhost:3001/uploads/${user.id}_profile.jpg`
+                }
+                sx={{ width: 100, height: 100, mx: "auto", mb: 2 }}
+              />
+            </label>
             <Typography variant="h6">Edit Profile</Typography>
           </Box>
           <Formik

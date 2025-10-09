@@ -20,10 +20,13 @@ import EditProfile from "./EditProfile";
 export default function Profile() {
   const dispatch = useDispatch();
   const [editProfile, setEditProfile] = useState(false);
+  const user = useSelector((state) => state.auth);
+  const navigate = useNavigate();
 
   useEffect(() => {
     dispatch(getUserThunk())
       .unwrap()
+      .then()
       .catch((e) => {
         if (e.data.message.startsWith("token")) {
           enqueueSnackbar(e.data.message);
@@ -31,10 +34,8 @@ export default function Profile() {
           navigate("/");
         }
       });
-  }, []);
-
-  const navigate = useNavigate();
-  const user = useSelector((state) => state.auth);
+  }, [editProfile]);
+  console.log("building");
 
   return !editProfile ? (
     <Box
@@ -61,7 +62,7 @@ export default function Profile() {
         )}{" "}
         <Box sx={{ textAlign: "center", mb: 3 }}>
           <Avatar
-            src={user.avatar}
+            src={`http://localhost:3001/uploads/${user.id}_profile.jpg`}
             sx={{ width: 100, height: 100, mx: "auto", mb: 2 }}
           />
           <Typography variant="h6">{user.userName}</Typography>
@@ -77,26 +78,26 @@ export default function Profile() {
             justifyContent: "center",
           }}
         >
-          <Grid item xs={6}>
+          <Grid>
             <Typography variant="subtitle2" color="text.secondary">
               Phone
             </Typography>
             <Typography>{user.ph}</Typography>
           </Grid>
-          <Grid item xs={6}>
+          <Grid>
             <Typography variant="subtitle2" color="text.secondary">
               Gender
             </Typography>
             <Typography>{user.gender}</Typography>
           </Grid>
 
-          <Grid item xs={6}>
+          <Grid>
             <Typography variant="subtitle2" color="text.secondary">
               Blood Group
             </Typography>
             <Typography>{user.bloodGp}</Typography>
           </Grid>
-          <Grid item xs={6}>
+          <Grid>
             <Typography variant="subtitle2" color="text.secondary">
               Date of Birth
             </Typography>
@@ -117,6 +118,6 @@ export default function Profile() {
       </Paper>
     </Box>
   ) : (
-    <EditProfile setEditProfile={setEditProfile} />
+    <EditProfile setEditProfile={setEditProfile} user={user} />
   );
 }

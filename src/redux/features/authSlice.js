@@ -1,48 +1,37 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import { authorization } from "../authToken";
-import axios from "axios";
+import { AxiosFetch } from "../commonAxios";
 import { enqueueSnackbar } from "notistack";
 
 export const authThunk = createAsyncThunk(
   "auth/authThunk",
   async ({ body, path }, ThunkAPI) => {
     try {
-      const response = await axios.post(
-        `http://localhost:3001/api/auth${path}`,
-        body,
-      );
+      const response = await AxiosFetch("post", `auth${path}`, body);
       enqueueSnackbar(response.data.message, {
         variant: "success",
       });
       return response.data;
     } catch (e) {
-      return ThunkAPI.rejectWithValue(e.response);
+      return ThunkAPI.rejectWithValue(e.response.data);
     }
   },
 );
 export const updateUserThunk = createAsyncThunk(
   "auth/updateUser",
   async (data, ThunkAPI) => {
-    console.log(data);
+    const body = {
+      userName: data.name,
+      bloodGpId: data.bloodGroup,
+      dob: data.dob,
+      email: data.email,
+      gender: data.gender,
+      ph: data.phone,
+    };
     try {
-      const response = await axios.put(
-        "http://localhost:3001/api/user/updateUserData",
-        {
-          userName: data.name,
-          bloodGpId: data.bloodGroup,
-          dob: data.dob,
-          email: data.email,
-          gender: data.gender,
-          ph: data.phone,
-        },
-        {
-          headers: authorization,
-        },
-      );
+      const response = await AxiosFetch("put", "user/updateUserData", body);
       return response.data;
     } catch (e) {
-      console.log(e);
       return ThunkAPI.rejectWithValue(e.response);
     }
   },
@@ -51,15 +40,11 @@ export const getUserThunk = createAsyncThunk(
   "auth/getUser",
   async (_, ThunkAPI) => {
     try {
-      const response = await axios.get(
-        "http://localhost:3001/api/user/getAllData",
-        {
-          headers: authorization,
-        },
-      );
+      const response = await AxiosFetch("get", "user/getAllData");
+
       return response.data;
     } catch (e) {
-      return ThunkAPI.rejectWithValue(e.response);
+      return ThunkAPI.rejectWithValue(e.response.data);
     }
   },
 );
@@ -67,6 +52,7 @@ export const getUserThunk = createAsyncThunk(
 const authSlice = createSlice({
   name: "auth",
   initialState: {
+    id: null,
     userName: "",
     gender: "",
     ph: null,
@@ -85,13 +71,13 @@ const authSlice = createSlice({
       if (data) {
         state.userName = data.userName;
         state.error = null;
-        localStorage.setItem("userCredential", data.token);
+        if (data.token) localStorage.setItem("userCredential", data.token);
       }
       state.loading = false;
     });
     builder.addCase(authThunk.rejected, (state, action) => {
       state.loading = false;
-      state.error = action.payload.data.message;
+      state.error = action.payload.message;
     });
     builder.addCase(getUserThunk.pending, (state, action) => {
       state.loading = true;
@@ -107,6 +93,7 @@ const authSlice = createSlice({
       state.email = data.email;
       state.bloodGp = data["blood_gp.name"];
       state.complete = data.complete;
+      state.id = data.id;
 
       state.loading = false;
     });
@@ -117,9 +104,6 @@ const authSlice = createSlice({
       state.loading = true;
     });
     builder.addCase(updateUserThunk.fulfilled, (state, action) => {
-      const data = action?.payload?.data;
-      console.log(data);
-
       state.loading = false;
     });
     builder.addCase(updateUserThunk.rejected, (state, action) => {
