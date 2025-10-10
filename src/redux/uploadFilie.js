@@ -1,18 +1,13 @@
-import axios from "axios";
+import { AxiosFetch } from "./commonAxios";
 
 export async function fileUpload(data) {
-  const formData = new FormData();
-  formData.append("profile", data[0]);
-  const response = await axios.post(
-    "http://localhost:3001/api/user/upload",
-    formData,
-    {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("userCredential")}`,
-        setContentType: "multipart/form-data",
-      },
-    },
-  );
+    const formData = new FormData();
+    formData.append("profile", data[0]);
 
-  console.log(response.data);
+    const options = {
+        "Content-Type": "multipart/form-data",
+    };
+    const response = await AxiosFetch("post", "user/upload", formData, options);
+
+    console.log(response.data);
 }
