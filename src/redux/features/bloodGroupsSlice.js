@@ -1,17 +1,15 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import { AxiosFetch } from "../commonAxios";
 
 export const bloodGroupThunk = createAsyncThunk(
   "bloodGroups/bloodGroupThunk",
   async (_, ThunkAPI) => {
     try {
-      const response = await axios.get(
-        "http://localhost:3001/api/getAllGroups",
-      );
+      const response = await AxiosFetch("get", "getAllGroups");
       return response.data;
     } catch (e) {
-      // console.log(e);
+      console.log(e);
       return ThunkAPI.rejectWithValue();
     }
   },

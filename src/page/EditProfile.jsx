@@ -205,7 +205,6 @@ export default function EditProfile({ setEditProfile, user }) {
                       <Skeleton
                         sx={{ bgcolor: "gray.300" }}
                         variant="rectangular"
-                        fullWidth
                         height={55}
                       />
                     )}

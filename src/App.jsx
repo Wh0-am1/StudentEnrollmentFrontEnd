@@ -4,7 +4,8 @@ import Register from "./page/Register";
 import Dashbaord from "./page/Dashbaord";
 import AuthProtector from "./components/AuthProtector";
 import Profile from "./page/Profile";
-import EditProfile from "./page/EditProfile";
+import Student from "./page/Student";
+import NotFound from "./page/NotFound";
 
 function App() {
   return (
@@ -14,10 +15,10 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route element={<AuthProtector />}>
           <Route path="/dashboard" element={<Dashbaord />} />
-          <Route path="/profile">
-            <Route index element={<Profile />} />
-          </Route>
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/students" element={<Student />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
