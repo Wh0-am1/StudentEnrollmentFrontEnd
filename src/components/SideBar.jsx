@@ -11,11 +11,14 @@ import { Button, Divider, Drawer, useMediaQuery } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LocalLibraryIcon from "@mui/icons-material/LocalLibrary";
+import AddBusinessIcon from "@mui/icons-material/AddBusiness";
+import DashboardIcon from "@mui/icons-material/Dashboard";
 import { useNavigate } from "react-router";
 export default function SideBar() {
     const NavList = [
         {
-            text: "Inbox",
+            text: "Dashboard",
+            icon: <DashboardIcon />,
         },
         {
             text: "students",
@@ -23,6 +26,7 @@ export default function SideBar() {
             path: "/students",
         },
         { text: "Courses", icon: <LocalLibraryIcon />, path: "/courses" },
+        { text: "Enrollment", icon: <AddBusinessIcon />, path: "/enrollment" },
         {
             text: "Profile",
             icon: <AccountCircleIcon />,

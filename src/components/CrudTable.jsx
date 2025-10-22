@@ -54,9 +54,11 @@ export default function CrudTable({
                     <TableBody>
                         {List.map((element) => (
                             <TableRow key={element.id}>
-                                {obj.map((item, index) => (
-                                    <TableCell key={index}>{element[item]}</TableCell>
-                                ))}
+                                {obj.map((item, index) =>
+                                    typeof item == "string" ? (
+                                        <TableCell key={index}>{element[item]}</TableCell>
+                                    ) : null,
+                                )}
                                 <TableCell>
                                     <Button
                                         variant="outlined"

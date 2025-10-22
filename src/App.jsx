@@ -7,6 +7,7 @@ import Profile from "./page/Profile";
 import Student from "./page/Student";
 import NotFound from "./page/NotFound";
 import Course from "./page/Course";
+import Enrollment from "./page/Enrollment";
 
 function App() {
     return (
@@ -19,6 +20,7 @@ function App() {
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/students" element={<Student />} />
                     <Route path="/courses" element={<Course />} />
+                    <Route path="/enrollment" element={<Enrollment />} />
                 </Route>
                 <Route path="*" element={<NotFound />} />
             </Routes>
