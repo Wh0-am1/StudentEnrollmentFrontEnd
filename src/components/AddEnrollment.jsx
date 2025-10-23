@@ -16,6 +16,10 @@ import { getAllCourseThunk } from "../redux/features/courseSlice";
 import { getAllStudentsThunk } from "../redux/features/studentSlice";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
+import {
+    addEnrollmentThunk,
+    getAllEnrollmentThunk,
+} from "../redux/features/enrollmentSlice";
 
 // Validation schema with Yup
 const CourseSchema = Yup.object().shape({
@@ -64,32 +68,37 @@ const AddEnrollmentModal = ({ open = true, setOpen, update, initVal }) => {
                 }
                 validationSchema={CourseSchema}
                 onSubmit={(values) => {
-                    // if (update) {
-                    //     dispatch(
-                    //         addCourseThunk({ method: "patch", data: values, id: values.id }),
-                    //     )
-                    //         .unwrap()
-                    //         .then(
-                    //             (e) =>
-                    //                 enqueueSnackbar("course updated successFully", {
-                    //                     variant: "success",
-                    //                 }),
-                    //             dispatch(getAllCourseThunk()),
-                    //             onClose(),
-                    //         );
-                    // } else {
-                    //     dispatch(addCourseThunk({ method: "post", data: values }))
-                    //         .unwrap()
-                    //         .then(
-                    //             (e) =>
-                    //                 enqueueSnackbar("coures Added successFully", {
-                    //                     variant: "success",
-                    //                 }),
-                    //             dispatch(getAllCourseThunk()),
-                    //             onClose(),
-                    //         );
-                    // }
-                    console.log(values);
+                    if (update) {
+                        dispatch(
+                            addEnrollmentThunk({
+                                method: "patch",
+                                data: {
+                                    studentId: values.studentId,
+                                    courseId: values.courseId,
+                                    no_of_sessions: values.no_of_sessions,
+                                },
+                                id: values.id,
+                            }),
+                        )
+                            .unwrap()
+                            .then((e) => {
+                                enqueueSnackbar("course updated successFully", {
+                                    variant: "success",
+                                });
+                                dispatch(getAllEnrollmentThunk());
+                                onClose();
+                            });
+                    } else {
+                        dispatch(addEnrollmentThunk({ method: "post", data: values }))
+                            .unwrap()
+                            .then((e) => {
+                                enqueueSnackbar("coures Added successFully", {
+                                    variant: "success",
+                                });
+                                dispatch(getAllEnrollmentThunk());
+                                onClose();
+                            });
+                    }
                 }}
             >
                 {({ errors, touched, setFieldValue, values }) => (

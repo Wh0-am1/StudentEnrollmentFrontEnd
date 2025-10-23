@@ -1,16 +1,15 @@
 import axios from "axios";
 
 export async function AxiosFetch(method, url, data, options) {
-  const body = data ?? {};
-  const Header = {
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem("userCredential")}`,
-      ...options,
-    },
-  };
-  const bodyHeader =
-    method == "get" || method == "delete" ? [Header] : [body, Header];
+    const body = data ?? {};
+    const Header = {
+        headers: {
+            Authorization: `Bearer ${localStorage.getItem("userCredential")}`,
+            ...options,
+        },
+    };
+    const bodyHeader =
+        method == "get" || method == "delete" ? [Header] : [body, Header];
 
-  console.log(bodyHeader);
-  return axios[method](import.meta.env.VITE_PARENT_URL + url, ...bodyHeader);
+    return axios[method](import.meta.env.VITE_PARENT_URL + url, ...bodyHeader);
 }

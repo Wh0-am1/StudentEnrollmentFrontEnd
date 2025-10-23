@@ -5,8 +5,10 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 import { enqueueSnackbar } from "notistack";
 import CrudTable from "../components/CrudTable";
-import { deleteCourseThunk } from "../redux/features/courseSlice";
-import { getAllEnrollmentThunk } from "../redux/features/enrollmentSlice";
+import {
+    deleteEnrollmentThunk,
+    getAllEnrollmentThunk,
+} from "../redux/features/enrollmentSlice";
 import AddEnrollmentModal from "../components/AddEnrollment";
 
 const Enrollment = () => {
@@ -34,7 +36,7 @@ const Enrollment = () => {
     ];
     const deleteCourse = (id, name) => {
         if (confirm(`Are you sure to delete ${name}`))
-            dispatch(deleteCourseThunk(id))
+            dispatch(deleteEnrollmentThunk(id))
                 .unwrap()
                 .then((e) => dispatch(getAllEnrollmentThunk()));
     };
